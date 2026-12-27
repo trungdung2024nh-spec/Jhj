@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hành Trình Lịch Sử</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --red:#762d2b;
+  --deep:#351b1a;
+  --gold:#c5a36b;
+  --cream:#f3ecdf;
+  --paper:#e9dfce;
+  --ink:#30251f;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Be Vietnam Pro',sans-serif;
+  background:var(--deep);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+
+.page{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  position:relative;
+}
+.page.active{display:block}
+.page-enter{animation:pageEnter .7s ease both}
+@keyframes pageEnter{
+  from{opacity:0;filter:blur(7px)}
+  to{opacity:1;filter:blur(0)}
+}
+
+/* ===== TRANG 1 ===== */
+#page1{
+  height:100vh;
+  min-height:550px;
+  background:#211b18;
+  overflow:hidden;
+}
+.cover-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.cover-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(20,15,13,.4),transparent 55%);
+}
+.start-btn{
+  position:absolute;
+  right:5%;
+  bottom:6%;
+  z-index:2;
+  padding:17px 35px;
+  border:1px solid #ffffffa6;
+  background:#321d19c9;
+  color:#fff4df;
+  letter-spacing:3px;
+  font-size:13px;
+  transition:.4s;
+  backdrop-filter:blur(12px);
+}
+.start-btn:hover{
+  background:var(--gold);
+  color:#2b1d17;
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #0005;
+}
+
+/* ===== TRANG 2: TIMELINE ===== */
+#page2{
+  min-height:100vh;
+  padding:75px 20px 100px;
+  color:#f5ead8;
+  background:
+    linear-gradient(#231614d1,#231614ed),
+    url("nen-timeline.jpg") center/cover fixed;
+}
+.timeline-heading{
+  text-align:center;
+  margin:0 auto 65px;
+  max-width:850px;
+}
+.timeline-heading .eyebrow{
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:11px;
+}
+.timeline-heading h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,58px);
+  font-weight:500;
+  margin:20px 0 15px;
+}
+.timeline-heading p{
+  color:#c9bca9;
+  font-size:13px;
+  line-height:1.9;
+}
+.timeline{
+  width:min(900px,100%);
+  margin:auto;
+  position:relative;
+  padding:5px 0;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  width:1px;
+  background:linear-gradient(transparent,var(--gold),var(--gold),transparent);
+  transform:translateX(-50%);
+}
+.milestone{
+  width:50%;
+  position:relative;
+  padding:0 65px 75px 0;
+  opacity:0;
+  transform:translateY(35px);
+  animation:timelineAppear 2s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.milestone:nth-child(1){animation-delay:.1s}
+.milestone:nth-child(2){animation-delay:.3s}
+.milestone:nth-child(3){animation-delay:.5s}
+.milestone:nth-child(4){animation-delay:.7s}
+@keyframes timelineAppear{
+  to{opacity:1;transform:translateY(0)}
+}
+.milestone:nth-child(even){
+  margin-left:50%;
+  padding:0 0 75px 65px;
+}
+.milestone::after{
+  content:"";
+  position:absolute;
+  right:-7px;
+  top:27px;
+  width:13px;height:13px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  background:#38211e;
+  box-shadow:0 0 0 7px #c5a36b20;
+  transition:.4s;
+}
+.milestone:nth-child(even)::after{
+  right:auto;left:-7px;
+}
+.milestone-card{
+  width:100%;
+  min-height:175px;
+  padding:25px 28px;
+  position:relative;
+  text-align:left;
+  color:#f4e8d7;
+  background:linear-gradient(135deg,#54332dce,#2c201ddf);
+  border:1px solid #c5a36b55;
+  transition:transform .4s,border .4s,background .4s;
+  overflow:hidden;
+}
+.milestone-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent,#c5a36b18,transparent);
+  transform:translateX(-100%);
+  transition:.7s;
+}
+.milestone-card:hover{
+  transform:translateY(-7px);
+  border-color:var(--gold);
+  background:#634038;
+}
+.milestone-card:hover::before{transform:translateX(100%)}
+.milestone-card .number{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+}
+.milestone-card h2{
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  font-weight:500;
+  margin:12px 0 8px;
+}
+.milestone-card p{
+  color:#cbbba7;
+  font-size:12px;
+  line-height:1.8;
+}
+.milestone-card .year{
+  display:block;
+  margin-top:17px;
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+}
+.milestone-card .arrow{
+  position:absolute;
+  right:23px;bottom:20px;
+  color:var(--gold);
+  font-size:22px;
+}
+
+/* Zoom timeline 2 giây */
+#page2.zooming .timeline{
+  transition:transform 2s cubic-bezier(.7,0,.2,1),filter 2s;
+  filter:brightness(1.3);
+}
+#page2.zooming .milestone:not(.selected){
+  opacity:.08;
+  transition:opacity .8s;
+}
+#page2.zooming .milestone.selected .milestone-card{
+  transform:scale(1.08);
+  border-color:#f0d39d;
+  box-shadow:0 0 80px #c5a36b55;
+}
+
+/* ===== TRANG NỘI DUNG 3-6 ===== */
+.content-page{
+  background:var(--cream);
+  min-height:100vh;
+  overflow:visible;
+}
+
+/* Thanh điều hướng luôn cố định và có thể ẩn/hiện */
+.content-nav{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  min-height:76px;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  background:rgba(48,29,26,.96);
+  border-bottom:1px solid #c5a36b55;
+  backdrop-filter:blur(16px);
+  transition:transform .28s ease,opacity .28s ease;
+  will-change:transform;
+}
+.content-nav.hidden{
+  transform:translateY(-110%);
+  opacity:0;
+  pointer-events:none;
+}
+.nav-brand{
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  text-decoration:none;
+  color:#e8ddcf;
+  font-size:11px;
+  white-space:nowrap;
+  position:relative;
+  padding:9px 0;
+  transition:.3s;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  bottom:0;left:0;
+  width:0;height:1px;
+  background:var(--gold);
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+
+.exit-row{
+  position:relative;
+  z-index:5;
+  padding:91px 5% 0;
+  background:var(--cream);
+}
+.exit-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 17px;
+  color:var(--red);
+  border:1px solid #a77e66;
+  background:transparent;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.exit-btn:hover{
+  color:white;
+  background:var(--red);
+  border-color:var(--red);
+  transform:translateX(-4px);
+}
+
+/* Hero */
+.article-hero{
+  position:relative;
+  min-height:470px;
+  display:flex;
+  align-items:flex-end;
+  padding:70px 9%;
+  color:white;
+  background:#34231f;
+  overflow:hidden;
+}
+.article-hero>img{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:.53;
+}
+.article-hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#241916dd,#24191655 75%),
+             linear-gradient(0deg,#241916dd,transparent 70%);
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:900px;
+}
+.hero-kicker{
+  color:#e1c18b;
+  font-size:11px;
+  letter-spacing:5px;
+}
+.hero-content h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,76px);
+  font-weight:500;
+  line-height:1.12;
+  margin:20px 0;
+}
+.hero-content p{
+  color:#e3d5c4;
+  font-size:13px;
+  line-height:2;
+  max-width:650px;
+}
+
+/* Nội dung bài viết */
+.article-wrap{
+  width:min(1250px,88%);
+  margin:0 auto;
+  padding:90px 0 110px;
+}
+.article-intro{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:65px;
+  padding-bottom:65px;
+  border-bottom:1px solid #c9b9a3;
+  scroll-margin-top:100px;
+}
+.intro-label{
+  color:var(--red);
+  font-size:11px;
+  letter-spacing:3px;
+  line-height:2;
+}
+.intro-title{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  line-height:1.3;
+  color:#422b25;
+}
+.intro-text{
+  color:#5c5046;
+  font-size:14px;
+  line-height:2.1;
+}
+.intro-text p+p{margin-top:17px}
+
+.chapter{
+  padding:85px 0;
+  border-bottom:1px solid #d4c8b8;
+  scroll-margin-top:100px;
+}
+.chapter-heading{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:35px;
+}
+.chapter-number{
+  font-family:'Playfair Display',serif;
+  font-size:54px;
+  color:#c5a36b;
+  line-height:1;
+  flex-shrink:0;
+}
+.chapter-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(25px,3vw,38px);
+  font-weight:500;
+  color:#442a25;
+  line-height:1.35;
+}
+.chapter-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:55px;
+  align-items:start;
+}
+.chapter-text{
+  font-size:14px;
+  color:#50443b;
+  line-height:2.15;
+  text-align:justify;
+}
+.chapter-text p{margin-bottom:19px}
+.chapter-text p:last-child{margin-bottom:0}
+.chapter-text strong{color:#762d2b}
+.chapter-image{
+  position:relative;
+  overflow:hidden;
+  background:#d5c7b3;
+  min-height:280px;
+}
+.chapter-image img{
+  width:100%;
+  height:100%;
+  min-height:280px;
+  object-fit:cover;
+  transition:transform 1s;
+}
+.chapter-image:hover img{transform:scale(1.045)}
+.image-caption{
+  padding:12px 15px;
+  color:#76675a;
+  font-size:10px;
+  line-height:1.7;
+  border-left:2px solid var(--gold);
+}
+.chapter-wide-image{
+  margin-top:38px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+.chapter-wide-image .chapter-image{height:330px}
+
+.fact-panel{
+  margin-top:55px;
+  padding:35px 40px;
+  background:#e7dccb;
+  border-left:3px solid var(--red);
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:35px;
+}
+.fact-panel h3{
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:var(--red);
+}
+.fact-panel p{
+  font-size:13px;
+  line-height:2;
+  color:#5c5046;
+}
+
+.article-end{
+  padding:75px 20px;
+  text-align:center;
+  background:#38221f;
+  color:#eee0cd;
+}
+.article-end span{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:5px;
+}
+.article-end h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(27px,4vw,43px);
+  font-weight:500;
+  margin:18px 0;
+}
+.article-end p{
+  font-size:12px;
+  color:#cbbbaa;
+  line-height:2;
+}
+
+/* Chữ và ảnh xuất hiện trong 1,5 giây */
+.reveal,.reveal-left,.reveal-right{
+  opacity:0;
+  filter:blur(5px);
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s cubic-bezier(.2,.7,.2,1),
+    filter 1.5s ease;
+}
+.reveal{transform:translateY(30px)}
+.reveal-left{transform:translateX(-40px)}
+.reveal-right{transform:translateX(40px)}
+.reveal.show,.reveal-left.show,.reveal-right.show{
+  opacity:1;
+  transform:translate(0,0);
+  filter:blur(0);
+}
+
+/* Trang 4-6 */
+.future-content{
+  width:min(1100px,88%);
+  margin:auto;
+  padding:100px 0;
+}
+.future-content h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,55px);
+  color:#492e27;
+  margin-bottom:25px;
+}
+.future-content p{
+  font-size:14px;
+  line-height:2.1;
+  color:#64564b;
+  max-width:750px;
+}
+.future-image{
+  margin-top:45px;
+  height:420px;
+  background:linear-gradient(135deg,#c6b39b,#e6d8c4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#735d4a;
+  letter-spacing:3px;
+  font-size:12px;
+  border:1px solid #c9b89e;
+}
+.footer{
+  padding:25px 6%;
+  background:#261a18;
+  color:#bba991;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:850px){
+  .content-nav{min-height:65px;padding:0 4%}
+  .nav-brand{font-size:15px}
+  .nav-links{gap:15px}
+  .nav-links a{font-size:10px}
+  .article-hero{min-height:410px;padding:55px 7%}
+  .article-wrap{width:88%;padding:65px 0}
+  .article-intro{grid-template-columns:1fr;gap:20px}
+  .chapter-grid{gap:30px}
+  .fact-panel{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:600px){
+  #page2{padding:60px 17px 70px}
+  .timeline-heading{margin-bottom:45px}
+  .timeline::before{left:13px}
+  .milestone,.milestone:nth-child(even){
+    width:100%;
+    margin-left:0;
+    padding:0 0 30px 42px;
+  }
+  .milestone::after,.milestone:nth-child(even)::after{
+    left:6px;right:auto;top:25px;
+  }
+  .milestone-card{min-height:145px;padding:20px}
+  .milestone-card h2{font-size:21px}
+  .start-btn{right:5%;bottom:5%;padding:14px 25px}
+
+  .content-nav{
+    min-height:65px;
+    padding:10px 4%;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:7px;
+  }
+  .nav-links{width:100%;gap:20px;padding-bottom:3px}
+  .exit-row{padding:105px 5% 0}
+  .article-hero{min-height:380px;padding:45px 7%}
+  .hero-content h1{font-size:39px}
+  .hero-content p{font-size:12px}
+  .article-wrap{width:88%;padding:55px 0 70px}
+  .intro-title{font-size:29px}
+  .intro-text,.chapter-text{font-size:13px}
+  .chapter{padding:60px 0}
+  .chapter-heading{gap:12px;align-items:flex-start}
+  .chapter-number{font-size:43px}
+  .chapter-heading h2{font-size:25px}
+  .chapter-grid{grid-template-columns:1fr;gap:25px}
+  .chapter-image,.chapter-image img{min-height:230px}
+  .chapter-wide-image{grid-template-columns:1fr}
+  .chapter-wide-image .chapter-image{height:250px}
+  .fact-panel{padding:25px}
+  .future-content{padding:65px 0}
+  .future-image{height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TRANG 1 -->
+<section class="page active" id="page1">
+  <img class="cover-image" src="anh-bia.jpg" alt="Ảnh bìa"
+       onerror="this.style.display='none'">
+  <div class="cover-overlay"></div>
+  <button class="start-btn" onclick="goPage(2)">BẮT ĐẦU　↗</button>
+</section>
+
+<!-- TRANG 2 -->
+<section class="page" id="page2">
+  <div class="timeline-heading">
+    <div class="eyebrow">HÀNH TRÌNH LỊCH SỬ</div>
+    <h1>Dấu Ấn Thời Gian</h1>
+    <p>Bốn chặng đường – bốn dấu mốc – một hành trình tìm hiểu lịch sử. Hãy lựa chọn từng cột mốc để khám phá câu chuyện phía sau.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="milestone">
+      <button class="milestone-card" onclick="openMilestone(1,this)">
+        <span class="number">CHƯƠNG I / 01</span>
+        <h2>Tuổi thơ và quê hương</h2>
+        <p>Những năm tháng đầu đời, gia đình và sự hình thành lý tưởng.</p>
+        <span class="year">1890 – 1910</span>
+        <span class="arrow">↗</span>
+      </button>
+    </div>
+
+    <div class="milestone">
+      <button class="milestone-card" onclick="openMilestone(2,this)">
+        <span class="number">CHƯƠNG II / 02</span>
+        <h2>Hành trình tìm đường cứu nước</h2>
+        <p>Chặng đường ra đi, học hỏi và tìm kiếm con đường giải phóng dân tộc.</p>
+        <span class="year">MỐC THỜI GIAN 02</span>
+        <span class="arrow">↗</span>
+      </button>
+    </div>
+
+    <div class="milestone">
+      <button class="milestone-card" onclick="openMilestone(3,this)">
+        <span class="number">CHƯƠNG III / 03</span>
+        <h2>Con đường cách mạng</h2>
+        <p>Những dấu mốc quan trọng trong quá trình hoạt động cách mạng.</p>
+        <span class="year">MỐC THỜI GIAN 03</span>
+        <span class="arrow">↗</span>
+      </button>
+    </div>
+
+    <div class="milestone">
+      <button class="milestone-card" onclick="openMilestone(4,this)">
+        <span class="number">CHƯƠNG IV / 04</span>
+        <h2>Di sản và dấu ấn lịch sử</h2>
+        <p>Những giá trị lịch sử và dấu ấn còn lại với dân tộc Việt Nam.</p>
+        <span class="year">MỐC THỜI GIAN 04</span>
+        <span class="arrow">↗</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TRANG 3: NỘI DUNG 1 -->
+<section class="page content-page" id="page3">
+  <nav class="content-nav">
+    <div class="nav-brand">HỒ CHÍ MINH</div>
+    <div class="nav-links">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#tuoi-tho">Tuổi thơ</a>
+      <a href="#nghe-an">Nghệ An</a>
+      <a href="#hue">Huế</a>
+      <a href="#phuong-nam">Phương Nam</a>
+    </div>
+  </nav>
+
+  <div class="exit-row">
+    <button class="exit-btn" onclick="goTimeline()">←　QUAY LẠI TIMELINE</button>
+  </div>
+
+  <header class="article-hero">
+    <img src="moc-1.jpg" alt="Hình ảnh chủ đề mốc 1" onerror="this.style.display='none'">
+    <div class="hero-content reveal">
+      <div class="hero-kicker">CHƯƠNG I · 1890 – 1910</div>
+      <h1>Tuổi thơ và sự hình thành lý tưởng cách mạng</h1>
+      <p>Từ quê hương Nghệ An đến Huế và hành trình về phương Nam, những năm tháng đầu đời đã góp phần hình thành tư tưởng yêu nước.</p>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+
+    <section class="article-intro reveal" id="gioi-thieu">
+      <div>
+        <div class="intro-label">01 / THÔNG TIN NHÂN VẬT</div>
+        <h2 class="intro-title">THÔNG TIN SƠ LƯỢC VỀ CHỦ TỊCH HỒ CHÍ MINH</h2>
+      </div>
+      <div class="intro-text">
+        <p>- Chủ tịch Hồ Chí Minh sinh ngày 19/5/1890 với tên khai sinh Nguyễn Sinh Cung tại làng Hoàng Trù (quê ngoại), nay thuộc xã Kim Liên, huyện Nam Đàn, tỉnh Nghệ An. Mất ngày 02/9/1969 tại Hà Nội.</p>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="tuoi-tho">
+      <div class="chapter-heading">
+        <div class="chapter-number">01</div>
+        <h2>TUỔI THƠ, THỜI NIÊN THIẾU VÀ SỰ HÌNH THÀNH LÝ TƯỞNG CÁCH MẠNG CỦA CHỦ TỊCH HỒ CHÍ MINH (1890–1910)</h2>
+      </div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>- Nguyễn Sinh Cung, sinh ra trong một gia đình nhà Nho yêu nước giàu truyền thống hiếu học. Cha là cụ Nguyễn Sinh Sắc (1862–1929) – một nhà Nho mẫu mực, thanh liêm, đỗ Phó bảng năm 1901. Mẹ là bà Hoàng Thị Loan (1868–1901) – người phụ nữ đảm đang, nhân hậu, tảo tần làm ruộng và dệt vải nuôi chồng ăn học. Người có chị gái là Nguyễn Thị Thanh, anh trai là Nguyễn Sinh Khiêm và một người em trai mất sớm tên Nguyễn Sinh Nhuận (bé Xin).</p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="gia-dinh.jpg" alt="Gia đình Chủ tịch Hồ Chí Minh" onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="nghe-an">
+      <div class="chapter-heading">
+        <div class="chapter-number">02</div>
+        <h2>Giai đoạn 1890–1901 (Tại quê nhà và vào Huế lần thứ nhất – Khơi nguồn lòng yêu nước và sự thấu hiểu nỗi đau mất nước):</h2>
+      </div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>+ Trước lúc 5 tuổi, Nguyễn Sinh Cung sống tại quê nhà Nghệ An. Qua những câu chuyện lịch sử, lời ru và ca dao của gia đình, tình yêu quê hương và lòng tự hào dân tộc sớm được nhen nhóm trong tâm hồn Người.</p>
+          <p>+ Năm 1895, Người theo cha  mẹ vào sinh sống tại kinh đô Huế lần thứ nhất để cha tiếp tục học tập và dự thi. Chứng kiến cảnh quan lại phong kiến bạc nhược, thực dân Pháp bóc lột tàn bạo và đời sống lầm than của người lao động kinh thành, Người sớm nảy sinh lòng căm ghét bọn xâm lược và nỗi trăn trở trước cảnh nước mất nhà tan.</p>
+          <p>+ Đầu năm 1901, biến cố gia đình lớn xảy ra khi mẹ Người và em út Nguyễn Sinh Nhuận lần lượt qua đời tại Huế, hun đúc thêm ở cậu bé Cung bản lĩnh kiên cường và sự đồng cảm sâu sắc với những số phận khổ đau.</p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="que-huong.jpg" alt="Quê hương Nghệ An" onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
+      <div class="chapter-wide-image">
+        <figure class="chapter-image reveal-left">
+          <img src="lang-sen.jpg" alt="Làng Sen" onerror="this.parentElement.style.display='none'">
+          <figcaption class="image-caption">Làng Sen – quê nội của Chủ tịch Hồ Chí Minh.</figcaption>
+        </figure>
+        <figure class="chapter-image reveal-right">
+          <img src="gia-dinh.jpg" alt="Gia đình" onerror="this.parentElement.style.display='none'">
+          <figcaption class="image-caption">Gia đình và truyền thống hiếu học.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="hue">
+      <div class="chapter-heading">
+        <div class="chapter-number">03</div>
+        <h2>Giai đoạn 1901–1906 (Trở về Nghệ An và đổi tên Nguyễn Tất Thành – Hun đúc chí lớn qua truyền thống và thời cuộc):</h2>
+      </div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>Sau khi cụ Nguyễn Sinh Sắc đỗ Phó bảng, cả gia đình trở về quê nội làng Sen (Kim Liên, Nam Đàn). Tại đây, Người được đặt tên mới là Nguyễn Tất Thành, bắt đầu học chữ Hán với các thầy đồ trong vùng. Sống giữa vùng đất giàu truyền thống cách mạng, lại thường xuyên được nghe cha cùng các sĩ phu yêu nước đương thời như Phan Bội Châu đàm luận về thế sự, Người sớm tiếp thu tinh thần yêu nước nồng nàn. Tuy nhiên, từ sự bế tắc và thất bại của các phong trào Đông Du, Duy Tân lúc bấy giờ, chàng thanh niên Nguyễn Tất Thành đã sớm trăn trở tìm một con đường cứu nước mới đúng đắn hơn.</p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="lang-sen.jpg" alt="Làng Sen" onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
+
+      <div class="chapter-heading" style="margin-top:65px">
+        <div class="chapter-number">04</div>
+        <h2>Giai đoạn 1906–1909 (Vào Huế lần thứ hai – Chuyển biến từ nhận thức sang hành động đấu tranh)</h2>
+      </div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>Hình ảnh</p>
+          <p>+ Nguyễn Tất Thành theo cha vào Huế, theo học tại trường Tiểu học Pháp – Việt Đông Ba rồi trường Quốc học Huế.</p>
+          <p>+ Việc tiếp cận nền giáo dục mới giúp Người hiểu rõ hơn về văn hóa và bản chất của thực dân Pháp, củng cố ý muốn sang phương Tây để xem xét thực hư rồi trở về giúp đồng bào.</p>
+          <p>+ Tháng 4/1908, Người trực tiếp hòa mình vào phong trào đấu tranh chống thuế của nông dân Thừa Thiên, dũng cảm làm phiên dịch cho đồng bào trước tòa Khâm sứ Pháp. Sự kiện này đánh dấu bước ngoặt quan trọng, biến lòng yêu nước thành hành động thực tiễn và trực tiếp đưa Người bước vào con đường đấu tranh cách mạng.</p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="quoc-hoc-hue.jpg" alt="Trường Quốc học Huế" onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter reveal" id="phuong-nam">
+      <div class="chapter-heading">
+        <div class="chapter-number">05</div>
+        <h2>Giai đoạn 1909–1910 (Hành trình về phương Nam – Truyền lửa yêu nước và chuẩn bị cho bước ngoặt lịch sử):</h2>
+      </div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>Rời Huế vào Nam, Người đi qua Bình Định và dừng chân dạy học tại trường Dục Thanh (Phan Thiết) vào năm 1910. Trên bục giảng, thầy giáo trẻ Nguyễn Tất Thành không chỉ truyền thụ kiến thức văn hóa mà còn khơi dậy tinh thần yêu nước, lòng tự tôn dân tộc cho thế hệ học trò. Quãng thời gian trải nghiệm thực tế khắp miền Trung – Nam bộ đã giúp Người hiểu thấu tình cảnh chung của cả dân tộc, từ đó quyết tâm vào Sài Gòn (năm 1911) để thực hiện hoài bão lớn lao: ra đi tìm đường cứu nước.</p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="duc-thanh.jpg" alt="Trường Dục Thanh" onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
+
+      <div class="chapter-wide-image">
+        <figure class="chapter-image reveal-left">
+          <img src="nha-cu-pho-bang.jpg" alt="Nhà cụ Phó bảng Nguyễn Sinh Sắc" onerror="this.parentElement.style.display='none'">
+        </figure>
+        <div class="chapter-text">
+          <p>Hình ảnh</p>
+          <p>Hình ảnh: Nhà cụ Phó bảng Nguyễn Sinh Sắc trong khu lưu niệm Chủ tịch Hồ Chí Minh tại xã Kim Liên (huyện Nam Đàn, tỉnh Nghệ An).</p>
+          <p>Nguồn: SGK Lịch Sử 12 Kết Nối Tri Thức</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-end reveal">
+      <span>KẾT THÚC CHƯƠNG I</span>
+      <h2>Một hành trình bắt đầu từ quê hương</h2>
+      <p>1890 – 1910 · Tuổi thơ, quê hương và những bước đầu hình thành lý tưởng cách mạng.</p>
+    </div>
+  </main>
+  <footer class="footer">HÀNH TRÌNH LỊCH SỬ · CHƯƠNG I</footer>
+</section>
+
+<!-- TRANG 4 -->
+<section class="page content-page" id="page4">
+  <nav class="content-nav">
+    <div class="nav-brand">HỒ CHÍ MINH</div>
+    <div class="nav-links">
+      <a href="#moc2-gioithieu">Tổng quan</a>
+      <a href="#moc2-noidung">Nội dung</a>
+      <a href="#moc2-tulieu">Tư liệu</a>
+    </div>
+  </nav>
+  <div class="exit-row"><button class="exit-btn" onclick="goTimeline()">←　QUAY LẠI TIMELINE</button></div>
+  <header class="article-hero">
+    <img src="moc-2.jpg" alt="Mốc lịch sử thứ hai" onerror="this.style.display='none'">
+    <div class="hero-content reveal">
+      <div class="hero-kicker">CHƯƠNG II · MỐC THỜI GIAN 02</div>
+      <h1>Hành trình tìm đường cứu nước</h1>
+      <p>Không gian dành cho nội dung lịch sử của mốc thời gian thứ hai.</p>
+    </div>
+  </header>
+  <main class="future-content">
+    <section class="chapter reveal" id="moc2-gioithieu">
+      <div class="chapter-heading"><div class="chapter-number">01</div><h2>Tổng quan</h2></div>
+      <p>Nội dung mốc thời gian thứ hai sẽ được bổ sung tại đây.</p>
+    </section>
+    <section class="chapter reveal" id="moc2-noidung">
+      <div class="chapter-heading"><div class="chapter-number">02</div><h2>Những sự kiện tiêu biểu</h2></div>
+      <p>Bạn có thể thêm các đoạn văn, hình ảnh và tư liệu lịch sử tại phần này.</p>
+      <div class="future-image">KHU VỰC HÌNH ẢNH MỐC 2</div>
+    </section>
+    <section class="chapter reveal" id="moc2-tulieu">
+      <div class="chapter-heading"><div class="chapter-number">03</div><h2>Tư liệu lịch sử</h2></div>
+      <p>Khu vực dành cho hình ảnh, chú thích và nguồn tư liệu.</p>
+    </section>
+  </main>
+  <div class="article-end"><span>KẾT THÚC CHƯƠNG II</span><h2>Hành trình tiếp nối</h2></div>
+  <footer class="footer">HÀNH TRÌNH LỊCH SỬ · CHƯƠNG II</footer>
+</section>
+
+<!-- TRANG 5 -->
+<section class="page content-page" id="page5">
+  <nav class="content-nav">
+    <div class="nav-brand">HỒ CHÍ MINH</div>
+    <div class="nav-links">
+      <a href="#moc3-gioithieu">Tổng quan</a>
+      <a href="#moc3-noidung">Nội dung</a>
+      <a href="#moc3-tulieu">Tư liệu</a>
+    </div>
+  </nav>
+  <div class="exit-row"><button class="exit-btn" onclick="goTimeline()">←　QUAY LẠI TIMELINE</button></div>
+  <header class="article-hero">
+    <img src="moc-3.jpg" alt="Mốc lịch sử thứ ba" onerror="this.style.display='none'">
+    <div class="hero-content reveal">
+      <div class="hero-kicker">CHƯƠNG III · MỐC THỜI GIAN 03</div>
+      <h1>Con đường cách mạng</h1>
+      <p>Không gian dành cho nội dung lịch sử của mốc thời gian thứ ba.</p>
+    </div>
+  </header>
+  <main class="future-content">
+    <section class="chapter reveal" id="moc3-gioithieu">
+      <div class="chapter-heading"><div class="chapter-number">01</div><h2>Tổng quan</h2></div>
+      <p>Nội dung mốc thời gian thứ ba sẽ được bổ sung tại đây.</p>
+    </section>
+    <section class="chapter reveal" id="moc3-noidung">
+      <div class="chapter-heading"><div class="chapter-number">02</div><h2>Những sự kiện tiêu biểu</h2></div>
+      <p>Bạn có thể thêm các đoạn văn, hình ảnh và tư liệu lịch sử tại phần này.</p>
+      <div class="future-image">KHU VỰC HÌNH ẢNH MỐC 3</div>
+    </section>
+    <section class="chapter reveal" id="moc3-tulieu">
+      <div class="chapter-heading"><div class="chapter-number">03</div><h2>Tư liệu lịch sử</h2></div>
+      <p>Khu vực dành cho hình ảnh, chú thích và nguồn tư liệu.</p>
+    </section>
+  </main>
+  <div class="article-end"><span>KẾT THÚC CHƯƠNG III</span><h2>Dấu ấn của một chặng đường</h2></div>
+  <footer class="footer">HÀNH TRÌNH LỊCH SỬ · CHƯƠNG III</footer>
+</section>
+
+<!-- TRANG 6 -->
+<section class="page content-page" id="page6">
+  <nav class="content-nav">
+    <div class="nav-brand">HỒ CHÍ MINH</div>
+    <div class="nav-links">
+      <a href="#moc4-gioithieu">Tổng quan</a>
+      <a href="#moc4-noidung">Nội dung</a>
+      <a href="#moc4-tulieu">Tư liệu</a>
+    </div>
+  </nav>
+  <div class="exit-row"><button class="exit-btn" onclick="goTimeline()">←　QUAY LẠI TIMELINE</button></div>
+  <header class="article-hero">
+    <img src="moc-4.jpg" alt="Mốc lịch sử thứ tư" onerror="this.style.display='none'">
+    <div class="hero-content reveal">
+      <div class="hero-kicker">CHƯƠNG IV · MỐC THỜI GIAN 04</div>
+      <h1>Di sản và dấu ấn lịch sử</h1>
+      <p>Không gian dành cho nội dung lịch sử của mốc thời gian thứ tư.</p>
+    </div>
+  </header>
+  <main class="future-content">
+    <section class="chapter reveal" id="moc4-gioithieu">
+      <div class="chapter-heading"><div class="chapter-number">01</div><h2>Tổng quan</h2></div>
+      <p>Nội dung mốc thời gian thứ tư sẽ được bổ sung tại đây.</p>
+    </section>
+    <section class="chapter reveal" id="moc4-noidung">
+      <div class="chapter-heading"><div class="chapter-number">02</div><h2>Giá trị lịch sử</h2></div>
+      <p>Bạn có thể thêm các đoạn văn, hình ảnh và tư liệu lịch sử tại phần này.</p>
+      <div class="future-image">KHU VỰC HÌNH ẢNH MỐC 4</div>
+    </section>
+    <section class="chapter reveal" id="moc4-tulieu">
+      <div class="chapter-heading"><div class="chapter-number">03</div><h2>Tư liệu lịch sử</h2></div>
+      <p>Khu vực dành cho hình ảnh, chú thích và nguồn tư liệu.</p>
+    </section>
+  </main>
+  <div class="article-end"><span>KẾT THÚC CHƯƠNG IV</span><h2>Giá trị còn mãi với thời gian</h2></div>
+  <footer class="footer">HÀNH TRÌNH LỊCH SỬ · CHƯƠNG IV</footer>
+</section>
+
+<script>
+/* ===== CHUYỂN TRANG ===== */
+
+let currentPage = 1;
+
+function goPage(number){
+  document.querySelectorAll('.page').forEach(page=>{
+    page.classList.remove('active','page-enter','zooming');
+  });
+
+  const target = document.getElementById('page'+number);
+  target.classList.add('active','page-enter');
+
+  currentPage = number;
+
+  window.scrollTo({
+    top:0,
+    behavior:'instant'
+  });
+
+  if(number >= 3){
+    setTimeout(()=>{
+      initReveal(target);
+      resetNav(target);
+    },50);
+  }
+}
+
+/* ===== TIMELINE: HIỆU ỨNG ZOOM 2 GIÂY ===== */
+
+function openMilestone(number,button){
+  const timelinePage = document.getElementById('page2');
+  const milestone = button.closest('.milestone');
+
+  if(timelinePage.classList.contains('zooming')) return;
+
+  timelinePage.querySelectorAll('.milestone').forEach(item=>{
+    item.classList.remove('selected');
+  });
+
+  milestone.classList.add('selected');
+  timelinePage.classList.add('zooming');
+
+  const timeline = timelinePage.querySelector('.timeline');
+  const rect = milestone.getBoundingClientRect();
+
+  const centerY = rect.top + rect.height/2 + window.scrollY;
+  const moveY = window.innerHeight/2 - centerY;
+  const scale = window.innerWidth < 600 ? 1.8 : 2.2;
+
+  timeline.style.transform =
+    `translateY(${moveY}px) scale(${scale})`;
+
+  setTimeout(()=>{
+    timeline.style.transform = '';
+    timelinePage.classList.remove('zooming');
+    milestone.classList.remove('selected');
+
+    goPage(number+2);
+  },2000);
+}
+
+/* ===== QUAY VỀ TIMELINE ===== */
+
+function goTimeline(){
+  goPage(2);
+}
+
+/* ===== CHỮ VÀ ẢNH XUẤT HIỆN 1,5 GIÂY ===== */
+
+let revealObserver = null;
+
+function initReveal(container){
+
+  if(revealObserver){
+    revealObserver.disconnect();
+  }
+
+  const elements = container.querySelectorAll(
+    '.reveal,.reveal-left,.reveal-right'
+  );
+
+  revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{
+    threshold:0.08,
+    rootMargin:'0px 0px -20px 0px'
+  });
+
+  elements.forEach(element=>{
+    element.classList.remove('show');
+    revealObserver.observe(element);
+  });
+}
+
+/* ===== THANH ĐIỀU HƯỚNG ẨN / HIỆN ===== */
+
+let lastScrollY = 0;
+let scrollDirection = 0;
+
+function resetNav(page){
+  const nav = page.querySelector('.content-nav');
+
+  if(!nav) return;
+
+  nav.classList.remove('hidden');
+  lastScrollY = window.scrollY;
+  scrollDirection = 0;
+}
+
+window.addEventListener('scroll',()=>{
+
+  if(currentPage < 3) return;
+
+  const page = document.getElementById('page'+currentPage);
+  if(!page) return;
+
+  const nav = page.querySelector('.content-nav);
+  if(!nav) return;
+
+  const currentY = window.scrollY;
+  const difference = currentY-lastScrollY;
+
+  /*
+    Cuộn lên: hiện thanh ngay.
+    Cuộn xuống: ẩn thanh ngay.
+    Không cần quay về đầu trang.
+  */
+
+  if(currentY <= 30){
+    nav.classList.remove('hidden');
+    scrollDirection = 0;
+  }
+  else if(difference < -0.5){
+    nav.classList.remove('hidden');
+    scrollDirection = -1;
+  }
+  else if(difference > 0.5){
+    nav.classList.add('hidden');
+    scrollDirection = 1;
+  }
+
+  lastScrollY = currentY;
+
+},{passive:true});
+
+/* ===== LIÊN KẾT ĐẾN TỪNG PHẦN ===== */
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+
+  link.addEventListener('click',event=>{
+
+    const href = link.getAttribute('href');
+
+    if(!href || !href.startsWith('#')) return;
+
+    const target = document.querySelector(href);
+
+    if(!target) return;
+
+    event.preventDefault();
+
+    target.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+
+  });
+
+});
+
+/* ===== KHỞI TẠO WEBSITE ===== */
+
+window.addEventListener('load',()=>{
+  currentPage = 1;
+  document.getElementById('page1').classList.add('active');
+});
+</script>
+
+</body>
+</html>
+
