@@ -92,6 +92,7 @@ img{max-width:100%;display:block}
   background:
     linear-gradient(rgba(35,22,20,.82),rgba(35,22,20,.94)),
     url("nen-timeline.jpg") center/cover fixed;
+  isolation:isolate;
 }
 .timeline-heading{
   text-align:center;
@@ -120,6 +121,7 @@ img{max-width:100%;display:block}
   margin:auto;
   position:relative;
   padding:5px 0;
+  transform-origin:center center;
 }
 .timeline::before{
   content:"";
@@ -135,6 +137,9 @@ img{max-width:100%;display:block}
   width:50%;
   position:relative;
   padding:0 65px 75px 0;
+  transition:opacity .65s ease,
+             filter .65s ease,
+             transform .8s cubic-bezier(.2,.8,.2,1);
 }
 .milestone:nth-child(even){
   margin-left:50%;
@@ -166,8 +171,12 @@ img{max-width:100%;display:block}
   color:#f4e8d7;
   background:linear-gradient(135deg,#54332dce,#2c201ddf);
   border:1px solid #c5a36b55;
-  transition:transform .4s,border .4s,background .4s;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),
+             box-shadow .8s,
+             border-color .5s,
+             background .5s;
   overflow:hidden;
+  transform-origin:center center;
 }
 .milestone-card::before{
   content:"";
@@ -214,20 +223,43 @@ img{max-width:100%;display:block}
   font-size:22px;
 }
 
-/* HIỆU ỨNG PHÓNG TIMELINE 2 GIÂY */
-#page2.zooming .timeline{
-  transition:transform 2s cubic-bezier(.7,0,.2,1),filter 2s;
+/* HIỆU ỨNG CHUYỂN CẢNH ĐIỆN ẢNH */
+#page2.transitioning .milestone:not(.selected){
+  opacity:0;
+  filter:blur(9px);
+  transform:scale(.88);
+  pointer-events:none;
 }
-#page2.zooming .milestone:not(.selected){
-  opacity:.08;
-  transition:opacity 1.2s;
-}
-#page2.zooming .milestone.selected .milestone-card{
+#page2.transitioning .milestone.selected{
+  z-index:10;
   transform:scale(1.08);
-  border-color:#f0d39d;
-  box-shadow:0 0 80px #c5a36b55;
 }
-#page2.zooming .timeline{filter:brightness(1.3)}
+#page2.transitioning .milestone.selected .milestone-card{
+  transform:scale(1.04);
+  border-color:#f5d69b;
+  background:linear-gradient(135deg,#795044,#38221f);
+  box-shadow:0 0 35px #c5a36b66,
+             0 0 100px #c5a36b33;
+}
+#page2.transitioning .milestone.selected .milestone-card::before{
+  transform:translateX(100%);
+}
+.timeline-transition{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  pointer-events:none;
+  opacity:0;
+  clip-path:circle(0% at var(--origin-x,50%) var(--origin-y,50%));
+  background:
+    radial-gradient(circle at center,#c5a36b 0%,#8b4a38 28%,#351b1a 75%);
+  transition:clip-path 1.65s cubic-bezier(.65,0,.2,1),
+             opacity .3s ease;
+}
+.timeline-transition.active{
+  opacity:1;
+  clip-path:circle(150% at var(--origin-x,50%) var(--origin-y,50%));
+}
 
 /* TRANG NỘI DUNG 3-6 */
 .content-page{
@@ -469,6 +501,26 @@ img{max-width:100%;display:block}
   gap:25px;
 }
 .chapter-wide-image .chapter-image{height:330px}
+
+/* ẢNH NẰM TRONG NỘI DUNG */
+.article-inline-image{
+  margin-bottom:25px;
+  width:100%;
+  overflow:hidden;
+  background:#d5c7b3;
+}
+.article-inline-image img{
+  width:100%;
+  max-height:300px;
+  object-fit:cover;
+}
+.article-inline-image figcaption{
+  padding:12px 15px;
+  color:#76675a;
+  font-size:10px;
+  line-height:1.7;
+  border-left:2px solid var(--gold);
+}
 
 /* THẺ THÔNG TIN */
 .fact-panel{
@@ -715,6 +767,9 @@ img{max-width:100%;display:block}
       </button>
     </div>
   </div>
+
+  <!-- LỚP CHUYỂN CẢNH -->
+  <div class="timeline-transition" id="timelineTransition"></div>
 </section>
 
 <!-- TRANG 3: MỐC 1 -->
@@ -844,7 +899,15 @@ img{max-width:100%;display:block}
 
       <div class="chapter-grid">
         <div class="chapter-text">
-          <p>Hình ảnh</p>
+
+          <figure class="article-inline-image">
+            <img src="dong-ba.jpg" alt="Trường Tiểu học Pháp – Việt Đông Ba"
+                 onerror="this.parentElement.style.display='none'">
+            <figcaption>
+              Trường Tiểu học Pháp – Việt Đông Ba.
+            </figcaption>
+          </figure>
+
           <p>
             + Nguyễn Tất Thành theo cha vào Huế, theo học tại trường Tiểu học Pháp – Việt Đông Ba rồi trường Quốc học Huế.
           </p>
@@ -886,7 +949,6 @@ img{max-width:100%;display:block}
                onerror="this.parentElement.style.display='none'">
         </figure>
         <div class="chapter-text">
-          <p>Hình ảnh</p>
           <p>Hình ảnh: Nhà cụ Phó bảng Nguyễn Sinh Sắc trong khu lưu niệm Chủ tịch Hồ Chí Minh tại xã Kim Liên (huyện Nam Đàn, tỉnh Nghệ An).</p>
           <p>Nguồn: SGK Lịch Sử 12 Kết Nối Tri Thức</p>
         </div>
@@ -905,12 +967,14 @@ img{max-width:100%;display:block}
 </section>
 <!-- TRANG 4: MỐC 2 -->
 <section class="page content-page" id="page4">
+
   <nav class="content-nav">
     <div class="nav-brand">HỒ CHÍ MINH</div>
     <div class="nav-links">
-      <a href="#moc2-gioithieu">Tổng quan</a>
-      <a href="#moc2-noidung">Nội dung</a>
-      <a href="#moc2-tulieu">Tư liệu</a>
+      <a href="#noi-dung-2">Nội dung 1</a>
+      <a href="#noi-dung-2b">Nội dung 2</a>
+      <a href="#noi-dung-2c">Nội dung 3</a>
+      <a href="#noi-dung-2d">Nội dung 4</a>
     </div>
   </nav>
 
@@ -919,57 +983,112 @@ img{max-width:100%;display:block}
   </div>
 
   <header class="article-hero">
-    <img src="moc-2.jpg" alt="Mốc lịch sử thứ hai"
+    <img src="moc-2.jpg" alt="Hình ảnh mốc 2"
          onerror="this.style.display='none'">
     <div class="hero-content reveal">
-      <div class="hero-kicker">CHƯƠNG II · MỐC THỜI GIAN 02</div>
+      <div class="hero-kicker">CHƯƠNG II</div>
       <h1>Hành trình tìm đường cứu nước</h1>
-      <p>Không gian dành cho nội dung lịch sử của mốc thời gian thứ hai.</p>
+      <p>
+        Khám phá chặng đường ra đi tìm đường cứu nước,
+        quá trình học hỏi và hoạt động cách mạng của Nguyễn Ái Quốc.
+      </p>
     </div>
   </header>
 
   <main class="future-content">
-    <section class="chapter reveal" id="moc2-gioithieu">
+    <section class="chapter reveal" id="noi-dung-2">
       <div class="chapter-heading">
         <div class="chapter-number">01</div>
-        <h2>Tổng quan</h2>
+        <h2>Hành trình ra đi tìm đường cứu nước</h2>
       </div>
-      <p>Nội dung mốc thời gian thứ hai sẽ được bổ sung tại đây.</p>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Tại đây, bạn có thể bổ sung nội dung về hành trình ra đi tìm đường cứu nước của Nguyễn Tất Thành.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="hanh-trinh-1.jpg" alt="Hành trình tìm đường cứu nước"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
 
-    <section class="chapter reveal" id="moc2-noidung">
+    <section class="chapter reveal" id="noi-dung-2b">
       <div class="chapter-heading">
         <div class="chapter-number">02</div>
-        <h2>Những sự kiện tiêu biểu</h2>
+        <h2>Những năm tháng hoạt động ở nước ngoài</h2>
       </div>
-      <p>Bạn có thể thêm các đoạn văn, hình ảnh và tư liệu lịch sử tại phần này.</p>
-      <div class="future-image">KHU VỰC HÌNH ẢNH MỐC 2</div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về quá trình hoạt động, học tập và tìm hiểu các con đường giải phóng dân tộc.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="hanh-trinh-2.jpg" alt="Hoạt động ở nước ngoài"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
 
-    <section class="chapter reveal" id="moc2-tulieu">
+    <section class="chapter reveal" id="noi-dung-2c">
       <div class="chapter-heading">
         <div class="chapter-number">03</div>
-        <h2>Tư liệu lịch sử</h2>
+        <h2>Tiếp cận chủ nghĩa Mác – Lênin</h2>
       </div>
-      <p>Khu vực dành cho hình ảnh, chú thích và nguồn tư liệu.</p>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về quá trình tiếp cận chủ nghĩa Mác – Lênin và lựa chọn con đường cách mạng vô sản.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="hanh-trinh-3.jpg" alt="Chủ nghĩa Mác – Lênin"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
+
+    <section class="chapter reveal" id="noi-dung-2d">
+      <div class="chapter-heading">
+        <div class="chapter-number">04</div>
+        <h2>Chuẩn bị cho sự trở về Tổ quốc</h2>
+      </div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về những hoạt động chuẩn bị cho sự trở về và lãnh đạo cách mạng Việt Nam.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="hanh-trinh-4.jpg" alt="Chuẩn bị trở về Tổ quốc"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
+    </section>
+
+    <div class="article-end reveal">
+      <span>KẾT THÚC CHƯƠNG II</span>
+      <h2>Hành trình tìm thấy con đường</h2>
+      <p>Chặng đường tìm đường cứu nước và chuẩn bị cho cách mạng Việt Nam.</p>
+    </div>
   </main>
 
-  <div class="article-end">
-    <span>KẾT THÚC CHƯƠNG II</span>
-    <h2>Hành trình tiếp nối</h2>
-  </div>
   <footer class="footer">HÀNH TRÌNH LỊCH SỬ · CHƯƠNG II</footer>
 </section>
 
+
 <!-- TRANG 5: MỐC 3 -->
 <section class="page content-page" id="page5">
+
   <nav class="content-nav">
     <div class="nav-brand">HỒ CHÍ MINH</div>
     <div class="nav-links">
-      <a href="#moc3-gioithieu">Tổng quan</a>
-      <a href="#moc3-noidung">Nội dung</a>
-      <a href="#moc3-tulieu">Tư liệu</a>
+      <a href="#noi-dung-3">Nội dung 1</a>
+      <a href="#noi-dung-3b">Nội dung 2</a>
+      <a href="#noi-dung-3c">Nội dung 3</a>
+      <a href="#noi-dung-3d">Nội dung 4</a>
     </div>
   </nav>
 
@@ -978,57 +1097,112 @@ img{max-width:100%;display:block}
   </div>
 
   <header class="article-hero">
-    <img src="moc-3.jpg" alt="Mốc lịch sử thứ ba"
+    <img src="moc-3.jpg" alt="Hình ảnh mốc 3"
          onerror="this.style.display='none'">
     <div class="hero-content reveal">
-      <div class="hero-kicker">CHƯƠNG III · MỐC THỜI GIAN 03</div>
+      <div class="hero-kicker">CHƯƠNG III</div>
       <h1>Con đường cách mạng</h1>
-      <p>Không gian dành cho nội dung lịch sử của mốc thời gian thứ ba.</p>
+      <p>
+        Những dấu mốc quan trọng trong quá trình hoạt động,
+        lãnh đạo và phát triển phong trào cách mạng Việt Nam.
+      </p>
     </div>
   </header>
 
   <main class="future-content">
-    <section class="chapter reveal" id="moc3-gioithieu">
+    <section class="chapter reveal" id="noi-dung-3">
       <div class="chapter-heading">
         <div class="chapter-number">01</div>
-        <h2>Tổng quan</h2>
+        <h2>Trở về Tổ quốc</h2>
       </div>
-      <p>Nội dung mốc thời gian thứ ba sẽ được bổ sung tại đây.</p>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về sự kiện Nguyễn Ái Quốc trở về Tổ quốc và trực tiếp lãnh đạo cách mạng.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="cach-mang-1.jpg" alt="Trở về Tổ quốc"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
 
-    <section class="chapter reveal" id="moc3-noidung">
+    <section class="chapter reveal" id="noi-dung-3b">
       <div class="chapter-heading">
         <div class="chapter-number">02</div>
-        <h2>Những sự kiện tiêu biểu</h2>
+        <h2>Thành lập Đảng Cộng sản Việt Nam</h2>
       </div>
-      <p>Bạn có thể thêm các đoạn văn, hình ảnh và tư liệu lịch sử tại phần này.</p>
-      <div class="future-image">KHU VỰC HÌNH ẢNH MỐC 3</div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về sự ra đời của Đảng Cộng sản Việt Nam và vai trò của Nguyễn Ái Quốc.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="cach-mang-2.jpg" alt="Thành lập Đảng"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
 
-    <section class="chapter reveal" id="moc3-tulieu">
+    <section class="chapter reveal" id="noi-dung-3c">
       <div class="chapter-heading">
         <div class="chapter-number">03</div>
-        <h2>Tư liệu lịch sử</h2>
+        <h2>Lãnh đạo phong trào cách mạng</h2>
       </div>
-      <p>Khu vực dành cho hình ảnh, chú thích và nguồn tư liệu.</p>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về quá trình lãnh đạo phong trào cách mạng và xây dựng lực lượng.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="cach-mang-3.jpg" alt="Phong trào cách mạng"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
+
+    <section class="chapter reveal" id="noi-dung-3d">
+      <div class="chapter-heading">
+        <div class="chapter-number">04</div>
+        <h2>Thắng lợi của Cách mạng tháng Tám</h2>
+      </div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về thắng lợi của Cách mạng tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hòa.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="cach-mang-4.jpg" alt="Cách mạng tháng Tám"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
+    </section>
+
+    <div class="article-end reveal">
+      <span>KẾT THÚC CHƯƠNG III</span>
+      <h2>Những dấu mốc không thể lãng quên</h2>
+      <p>Hành trình đấu tranh và những bước ngoặt của cách mạng Việt Nam.</p>
+    </div>
   </main>
 
-  <div class="article-end">
-    <span>KẾT THÚC CHƯƠNG III</span>
-    <h2>Dấu ấn của một chặng đường</h2>
-  </div>
   <footer class="footer">HÀNH TRÌNH LỊCH SỬ · CHƯƠNG III</footer>
 </section>
 
+
 <!-- TRANG 6: MỐC 4 -->
 <section class="page content-page" id="page6">
+
   <nav class="content-nav">
     <div class="nav-brand">HỒ CHÍ MINH</div>
     <div class="nav-links">
-      <a href="#moc4-gioithieu">Tổng quan</a>
-      <a href="#moc4-noidung">Nội dung</a>
-      <a href="#moc4-tulieu">Tư liệu</a>
+      <a href="#noi-dung-4">Nội dung 1</a>
+      <a href="#noi-dung-4b">Nội dung 2</a>
+      <a href="#noi-dung-4c">Nội dung 3</a>
+      <a href="#noi-dung-4d">Nội dung 4</a>
     </div>
   </nav>
 
@@ -1037,57 +1211,108 @@ img{max-width:100%;display:block}
   </div>
 
   <header class="article-hero">
-    <img src="moc-4.jpg" alt="Mốc lịch sử thứ tư"
+    <img src="moc-4.jpg" alt="Hình ảnh mốc 4"
          onerror="this.style.display='none'">
     <div class="hero-content reveal">
-      <div class="hero-kicker">CHƯƠNG IV · MỐC THỜI GIAN 04</div>
+      <div class="hero-kicker">CHƯƠNG IV</div>
       <h1>Di sản và dấu ấn lịch sử</h1>
-      <p>Không gian dành cho nội dung lịch sử của mốc thời gian thứ tư.</p>
+      <p>
+        Những giá trị tư tưởng, đạo đức và di sản lịch sử
+        của Chủ tịch Hồ Chí Minh đối với dân tộc Việt Nam.
+      </p>
     </div>
   </header>
 
   <main class="future-content">
-    <section class="chapter reveal" id="moc4-gioithieu">
+    <section class="chapter reveal" id="noi-dung-4">
       <div class="chapter-heading">
         <div class="chapter-number">01</div>
-        <h2>Tổng quan</h2>
+        <h2>Tư tưởng Hồ Chí Minh</h2>
       </div>
-      <p>Nội dung mốc thời gian thứ tư sẽ được bổ sung tại đây.</p>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về tư tưởng Hồ Chí Minh và giá trị đối với sự nghiệp cách mạng Việt Nam.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="di-san-1.jpg" alt="Tư tưởng Hồ Chí Minh"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
 
-    <section class="chapter reveal" id="moc4-noidung">
+    <section class="chapter reveal" id="noi-dung-4b">
       <div class="chapter-heading">
         <div class="chapter-number">02</div>
-        <h2>Giá trị lịch sử</h2>
+        <h2>Đạo đức và phong cách Hồ Chí Minh</h2>
       </div>
-      <p>Bạn có thể thêm các đoạn văn, hình ảnh và tư liệu lịch sử tại phần này.</p>
-      <div class="future-image">KHU VỰC HÌNH ẢNH MỐC 4</div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về những phẩm chất đạo đức, lối sống giản dị và phong cách của Người.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="di-san-2.jpg" alt="Đạo đức và phong cách"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
 
-    <section class="chapter reveal" id="moc4-tulieu">
+    <section class="chapter reveal" id="noi-dung-4c">
       <div class="chapter-heading">
         <div class="chapter-number">03</div>
-        <h2>Tư liệu lịch sử</h2>
+        <h2>Giá trị lịch sử đối với dân tộc</h2>
       </div>
-      <p>Khu vực dành cho hình ảnh, chú thích và nguồn tư liệu.</p>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về những đóng góp và giá trị lịch sử của Chủ tịch Hồ Chí Minh đối với dân tộc Việt Nam.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="di-san-3.jpg" alt="Giá trị lịch sử"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
     </section>
+
+    <section class="chapter reveal" id="noi-dung-4d">
+      <div class="chapter-heading">
+        <div class="chapter-number">04</div>
+        <h2>Di sản trong lòng nhân dân</h2>
+      </div>
+      <div class="chapter-grid">
+        <div class="chapter-text">
+          <p>
+            Bổ sung nội dung về sự kính trọng, tình cảm của nhân dân và những giá trị được tiếp nối qua các thế hệ.
+          </p>
+        </div>
+        <figure class="chapter-image reveal-right">
+          <img src="di-san-4.jpg" alt="Di sản trong lòng nhân dân"
+               onerror="this.parentElement.style.display='none'">
+        </figure>
+      </div>
+    </section>
+
+    <div class="article-end reveal">
+      <span>KẾT THÚC HÀNH TRÌNH</span>
+      <h2>Dấu ấn còn mãi với thời gian</h2>
+      <p>Hành trình tìm hiểu lịch sử cách mạng Việt Nam qua dấu ấn Chủ tịch Hồ Chí Minh.</p>
+    </div>
   </main>
 
-  <div class="article-end">
-    <span>KẾT THÚC CHƯƠNG IV</span>
-    <h2>Giá trị còn mãi với thời gian</h2>
-  </div>
   <footer class="footer">HÀNH TRÌNH LỊCH SỬ · CHƯƠNG IV</footer>
 </section>
 
-<!-- JAVASCRIPT -->
+
 <script>
-
-/* ===== QUẢN LÝ CHUYỂN TRANG ===== */
-
 let currentPage = 1;
 let isZooming = false;
+let lastScrollY = 0;
 
+/* CHUYỂN TRANG */
 function goPage(number) {
   const target = document.getElementById('page' + number);
 
@@ -1099,7 +1324,12 @@ function goPage(number) {
   isZooming = false;
 
   document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active', 'page-enter', 'zooming');
+    page.classList.remove(
+      'active',
+      'page-enter',
+      'zooming',
+      'transitioning'
+    );
     page.style.display = 'none';
   });
 
@@ -1126,69 +1356,67 @@ function goPage(number) {
   }
 }
 
-/* ===== TIMELINE: PHÓNG TO 2 GIÂY ===== */
+/* QUAY VỀ TIMELINE */
+function goTimeline() {
+  goPage(2);
+}
 
+/* HIỆU ỨNG CHỌN MỐC TIMELINE */
 function openMilestone(number, button) {
   const timelinePage = document.getElementById('page2');
   const milestone = button.closest('.milestone');
+  const transition = document.getElementById('timelineTransition');
 
-  if (!timelinePage || !milestone || isZooming) return;
+  if (!timelinePage || !milestone || !transition || isZooming) return;
 
   isZooming = true;
+
+  const rect = button.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+
+  transition.style.setProperty('--origin-x', originX + 'px');
+  transition.style.setProperty('--origin-y', originY + 'px');
 
   timelinePage.querySelectorAll('.milestone').forEach(item => {
     item.classList.remove('selected');
   });
 
   milestone.classList.add('selected');
-  timelinePage.classList.add('zooming');
+  timelinePage.classList.add('transitioning');
 
-  const timeline = timelinePage.querySelector('.timeline');
-  const rect = milestone.getBoundingClientRect();
-
-  const centerY = rect.top + rect.height / 2 + window.scrollY;
-  const scale = window.innerWidth < 600 ? 1.8 : 2.2;
-  const moveY = window.innerHeight / 2 - centerY;
-
-  timeline.style.transform =
-    `translateY(${moveY}px) scale(${scale})`;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      transition.classList.add('active');
+    });
+  });
 
   setTimeout(() => {
-    timeline.style.transform = '';
-    timelinePage.classList.remove('zooming');
+    transition.classList.remove('active');
+    timelinePage.classList.remove('transitioning');
     milestone.classList.remove('selected');
 
     isZooming = false;
-
     goPage(number + 2);
-
   }, 2000);
 }
 
-/* ===== QUAY VỀ TIMELINE ===== */
-
-function goTimeline() {
-  goPage(2);
-}
-
-/* ===== HIỆU ỨNG CHỮ VÀ ẢNH ===== */
-
-let revealObserver = null;
-
+/* HIỆU ỨNG XUẤT HIỆN KHI CUỘN */
 function initReveal(container) {
-  if (revealObserver) {
-    revealObserver.disconnect();
-  }
-
   const elements = container.querySelectorAll(
     '.reveal, .reveal-left, .reveal-right'
   );
 
-  revealObserver = new IntersectionObserver(entries => {
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach(element => element.classList.add('show'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('show');
-        revealObserver.unobserve(entry.target);
+        obs.unobserve(entry.target);
       }
     });
   }, {
@@ -1197,34 +1425,25 @@ function initReveal(container) {
   });
 
   elements.forEach(element => {
-    element.classList.remove('show');
-    revealObserver.observe(element);
+    if (!element.classList.contains('show')) {
+      observer.observe(element);
+    }
   });
 }
 
-/* ===== THANH LIÊN KẾT ẨN / HIỆN ===== */
-
-/*
-  Cách hoạt động:
-  - Cuộn xuống: ẩn thanh liên kết.
-  - Chỉ cần cuộn lên: hiện thanh liên kết ngay.
-  - Không cần kéo lên đầu trang.
-  - Ở gần đầu trang: luôn hiện thanh.
-*/
-
-let lastScrollY = 0;
-
+/* ĐIỀU KHIỂN THANH ĐIỀU HƯỚNG */
 function resetNav(page) {
   const nav = page.querySelector('.content-nav');
 
-  if (!nav) return;
+  if (nav) {
+    nav.classList.remove('hidden');
+  }
 
-  nav.classList.remove('hidden');
   lastScrollY = window.scrollY;
 }
 
+/* CUỘN XUỐNG ẨN NAV, CUỘN LÊN HIỆN NAV */
 window.addEventListener('scroll', () => {
-
   if (currentPage < 3) return;
 
   const page = document.getElementById('page' + currentPage);
@@ -1233,54 +1452,43 @@ window.addEventListener('scroll', () => {
   const nav = page.querySelector('.content-nav');
   if (!nav) return;
 
-  const currentScrollY = window.scrollY;
-  const difference = currentScrollY - lastScrollY;
+  const currentScroll = window.scrollY;
 
-  // Gần đầu trang thì luôn hiển thị
-  if (currentScrollY <= 50) {
+  if (currentScroll <= 30) {
     nav.classList.remove('hidden');
-  }
-
-  // Cuộn xuống dù chỉ một chút: ẩn thanh
-  else if (difference > 0) {
+  } else if (currentScroll > lastScrollY + 5) {
     nav.classList.add('hidden');
-  }
-
-  // Cuộn lên dù chỉ một chút: hiện thanh ngay
-  else if (difference < 0) {
+  } else if (currentScroll < lastScrollY - 5) {
     nav.classList.remove('hidden');
   }
 
-  lastScrollY = currentScrollY;
+  lastScrollY = currentScroll;
+});
 
-}, { passive: true });
+/* NHẤN MỤC NAV ĐỂ CUỘN ĐẾN NỘI DUNG */
+document.addEventListener('click', event => {
+  const link = event.target.closest('.nav-links a');
+  if (!link) return;
 
-/* ===== ĐIỀU HƯỚNG ĐẾN TỪNG PHẦN ===== */
+  const href = link.getAttribute('href');
+  if (!href || !href.startsWith('#')) return;
 
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', event => {
-    const href = link.getAttribute('href');
+  const target = document.querySelector(
+    '#page' + currentPage + ' ' + href
+  );
 
-    if (!href || !href.startsWith('#')) return;
-
-    const page = document.getElementById('page' + currentPage);
-    const target = page ? page.querySelector(href) : null;
-
-    if (!target) return;
-
+  if (target) {
     event.preventDefault();
 
     target.scrollIntoView({
       behavior: 'smooth',
       block: 'start'
     });
-  });
+  }
 });
 
-/* ===== KHỞI TẠO WEBSITE ===== */
-
+/* KHỞI TẠO */
 document.addEventListener('DOMContentLoaded', () => {
-
   document.querySelectorAll('.page').forEach(page => {
     page.classList.remove('active');
     page.style.display = 'none';
@@ -1294,9 +1502,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   currentPage = 1;
-  lastScrollY = 0;
 });
-
 </script>
 
 </body>
